@@ -2,7 +2,7 @@
 
 A React ERD viewer for **any** database on your machine.
 
-Inspired by [Truss](https://github.com/laravel-shift/truss), which draws a Laravel app's migrations — dbui drops
+Inspired by [Truss](https://github.com/albertoarena/laravel-truss), which draws a Laravel app's migrations — dbui drops
 the framework requirement. It **discovers the database servers already running on your machine**, lets you pick
 one, lists its databases, and draws the schema you choose as an interactive crow's-foot diagram. No migrations to
 parse, no config, no project layout to conform to: point it at anything PostgreSQL or MySQL/MariaDB it can reach.
@@ -184,7 +184,7 @@ Requires PostgreSQL 10+ (uses `attidentity`) or MySQL 5.7+/MariaDB 10.2+, and No
 
 ## Credits
 
-Inspired by [Truss](https://github.com/laravel-shift/truss), which renders a Laravel project's migrations as an
+Inspired by [Truss](https://github.com/albertoarena/laravel-truss), which renders a Laravel project's migrations as an
 ERD. dbui takes the same reading experience — cards, crow's feet, constraint labels — and points it at live
 servers instead, so it works on any PostgreSQL or MySQL/MariaDB database on the machine, Laravel or not.
 
