@@ -7,6 +7,8 @@ the framework requirement. It **discovers the database servers already running o
 one, lists its databases, and draws the schema you choose as an interactive crow's-foot diagram. No migrations to
 parse, no config, no project layout to conform to: point it at anything PostgreSQL or MySQL/MariaDB it can reach.
 
+![The sample blog schema drawn by dbui](docs/screenshots/diagram.png)
+
 ```
 dbui/
   server/   Express API - discovery, connections, introspection (PostgreSQL + MySQL/MariaDB)
@@ -52,10 +54,17 @@ neighbour cap, bundling, hub folding) and both layout modes.
 
    Anything not found — a remote host, an SSH tunnel — goes through **Connect manually**.
 
+   ![The start screen listing a PostgreSQL server found in a Docker container](docs/screenshots/discover.png)
+
 2. **Pick a database.** After connecting, dbui lists every database you can connect to, with owner, size and encoding.
 
 3. **Read the diagram.** Tables become cards (type / column / key, exactly like Truss), foreign keys become
    crow's-foot edges labelled with the constraint name.
+
+   Clicking a card selects it: everything not directly related dims, and the details panel lists the columns,
+   both directions of every foreign key, and the indexes.
+
+   ![The posts table selected, with the details panel showing its columns, references and indexes](docs/screenshots/details.png)
 
 No server handy? **Open the sample schema** draws a bundled blog schema offline. It is generated from
 `server/test/fixture.sql` — the same fixture the tests introspect — by `npm run sample --workspace server`, so
@@ -87,6 +96,8 @@ the card that owns them (`→ persons`, `← 36 refs`). Clicking a chip focuses 
 **Focus** — double-click a card (or a table in the list, or press `E`) to draw only that table and everything
 within 1–3 foreign-key hops, ignoring the scope. It is laid out in layers, left to right: the focused table, then
 each hop beside it in columns sized to the screen. `Esc` clears it. This is the way to read a schema this size.
+
+![Focus on the users table: one hop, four of nine tables drawn, the rest shown as chips](docs/screenshots/focus.png)
 
 ### Tables with a hundred relationships
 
@@ -133,6 +144,9 @@ rows per card (`+ N more` opens the rest). The **minimap** (bottom left) shows w
 - **Keys** — `/` search, `f` fit, `e` focus the selection, `+`/`-` zoom, `Esc` clear focus then selection.
 - **`view` menu** — short type names (`varchar_255`) vs. the engine's own (`character varying(255)`), include
   views, show unrelated tables, minimap, panels, neighbours drawn, hub threshold, row cap, reset layout.
+- **Theme** — `dark` / `light` in the top bar, remembered across sessions.
+
+![The same schema in the dark theme](docs/screenshots/dark.png)
 
 ## Credentials
 
