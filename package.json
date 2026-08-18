@@ -1,0 +1,22 @@
+{
+    "name": "dbui",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "React ERD viewer for live databases - discover the database servers on your machine, pick a database, explore its schema as an interactive crow's-foot diagram.",
+    "workspaces": [
+        "server",
+        "web"
+    ],
+    "scripts": {
+        "dev": "node scripts/dev.mjs",
+        "dev:server": "npm run dev --workspace server",
+        "dev:web": "npm run dev --workspace web",
+        "build": "npm run build --workspace web",
+        "start": "npm run build && npm start --workspace server",
+        "test": "npm test --workspaces --if-present"
+    },
+    "engines": {
+        "node": ">=20"
+    }
+}

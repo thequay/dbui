@@ -1,0 +1,22 @@
+{
+    "name": "@dbui/server",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "description": "Discovery + introspection API for dbui.",
+    "main": "src/index.js",
+    "scripts": {
+        "dev": "node --watch src/index.js",
+        "start": "node src/index.js",
+        "test": "node --test \"test/*.test.mjs\"",
+        "sample": "node scripts/build-sample-schema.mjs"
+    },
+    "dependencies": {
+        "express": "^5.0.0",
+        "mysql2": "^3.11.0",
+        "pg": "^8.13.0"
+    },
+    "devDependencies": {
+        "@electric-sql/pglite": "^0.5.5"
+    }
+}

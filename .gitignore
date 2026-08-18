@@ -1,0 +1,14 @@
+node_modules/
+dist/
+
+# local env / secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# editor & OS cruft
+.DS_Store
+.idea/
+.vscode/
+*.log

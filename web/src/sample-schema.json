@@ -1,0 +1,938 @@
+{
+  "engine": "postgres",
+  "serverVersion": "18.3",
+  "database": "sample_blog",
+  "schemas": [
+    "public"
+  ],
+  "tables": [
+    {
+      "id": "public.categories",
+      "schema": "public",
+      "name": "categories",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 8192,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('categories_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "parent_id",
+          "position": 2,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "categories_parent_id_fkey",
+              "table": "public.categories",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "name",
+          "position": 3,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "categories_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX categories_pkey ON public.categories USING btree (id)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "id": "public.comments",
+      "schema": "public",
+      "name": "comments",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 16384,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('comments_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "post_id",
+          "position": 2,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "comments_post_id_fkey",
+              "table": "public.posts",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "user_id",
+          "position": 3,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "comments_user_id_fkey",
+              "table": "public.users",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "body",
+          "position": 4,
+          "type": "text",
+          "typeName": "text",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "created_at",
+          "position": 5,
+          "type": "timestamp without time zone",
+          "typeName": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "comments_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX comments_pkey ON public.comments USING btree (id)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "id": "public.post_tag",
+      "schema": "public",
+      "name": "post_tag",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 8192,
+      "comment": null,
+      "columns": [
+        {
+          "name": "post_id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "post_tag_post_id_fkey",
+              "table": "public.posts",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "tag_id",
+          "position": 2,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "post_tag_tag_id_fkey",
+              "table": "public.tags",
+              "column": "id"
+            }
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "post_tag_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "post_id",
+            "tag_id"
+          ],
+          "definition": "CREATE UNIQUE INDEX post_tag_pkey ON public.post_tag USING btree (post_id, tag_id)"
+        }
+      ],
+      "primaryKey": [
+        "post_id",
+        "tag_id"
+      ]
+    },
+    {
+      "id": "public.posts",
+      "schema": "public",
+      "name": "posts",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 16384,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('posts_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "user_id",
+          "position": 2,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "posts_user_id_fkey",
+              "table": "public.users",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "category_id",
+          "position": 3,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "posts_category_id_fkey",
+              "table": "public.categories",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "title",
+          "position": 4,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "status",
+          "position": 5,
+          "type": "post_status",
+          "typeName": "post_status",
+          "nullable": false,
+          "default": "'draft'::post_status",
+          "autoIncrement": false,
+          "enumValues": [
+            "draft",
+            "published",
+            "archived"
+          ],
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "published_at",
+          "position": 6,
+          "type": "timestamp without time zone",
+          "typeName": "timestamp",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "posts_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX posts_pkey ON public.posts USING btree (id)"
+        },
+        {
+          "name": "posts_status_published_at_index",
+          "unique": false,
+          "primary": false,
+          "columns": [
+            "status",
+            "published_at"
+          ],
+          "definition": "CREATE INDEX posts_status_published_at_index ON public.posts USING btree (status, published_at)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "id": "public.published_posts",
+      "schema": "public",
+      "name": "published_posts",
+      "kind": "view",
+      "rowEstimate": -1,
+      "sizeBytes": null,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "title",
+          "position": 2,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "published_at",
+          "position": 3,
+          "type": "timestamp without time zone",
+          "typeName": "timestamp",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [],
+      "primaryKey": []
+    },
+    {
+      "id": "public.role_user",
+      "schema": "public",
+      "name": "role_user",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 8192,
+      "comment": null,
+      "columns": [
+        {
+          "name": "role_id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "role_user_role_id_fkey",
+              "table": "public.roles",
+              "column": "id"
+            }
+          ]
+        },
+        {
+          "name": "user_id",
+          "position": 2,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": false,
+          "foreignKeys": [
+            {
+              "constraint": "role_user_user_id_fkey",
+              "table": "public.users",
+              "column": "id"
+            }
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "name": "role_user_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "role_id",
+            "user_id"
+          ],
+          "definition": "CREATE UNIQUE INDEX role_user_pkey ON public.role_user USING btree (role_id, user_id)"
+        }
+      ],
+      "primaryKey": [
+        "role_id",
+        "user_id"
+      ]
+    },
+    {
+      "id": "public.roles",
+      "schema": "public",
+      "name": "roles",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 16384,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('roles_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "name",
+          "position": 2,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": true,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "roles_name_key",
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "name"
+          ],
+          "definition": "CREATE UNIQUE INDEX roles_name_key ON public.roles USING btree (name)"
+        },
+        {
+          "name": "roles_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX roles_pkey ON public.roles USING btree (id)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "id": "public.tags",
+      "schema": "public",
+      "name": "tags",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 16384,
+      "comment": null,
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('tags_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "name",
+          "position": 2,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": true,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "tags_name_key",
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "name"
+          ],
+          "definition": "CREATE UNIQUE INDEX tags_name_key ON public.tags USING btree (name)"
+        },
+        {
+          "name": "tags_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX tags_pkey ON public.tags USING btree (id)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    },
+    {
+      "id": "public.users",
+      "schema": "public",
+      "name": "users",
+      "kind": "table",
+      "rowEstimate": -1,
+      "sizeBytes": 24576,
+      "comment": "Application accounts",
+      "columns": [
+        {
+          "name": "id",
+          "position": 1,
+          "type": "bigint",
+          "typeName": "int8",
+          "nullable": false,
+          "default": "nextval('users_id_seq'::regclass)",
+          "autoIncrement": true,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": true,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "name",
+          "position": 2,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "email",
+          "position": 3,
+          "type": "character varying(255)",
+          "typeName": "varchar",
+          "nullable": false,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": "Login identity, unique",
+          "isPrimary": false,
+          "isUnique": true,
+          "foreignKeys": []
+        },
+        {
+          "name": "email_verified_at",
+          "position": 4,
+          "type": "timestamp without time zone",
+          "typeName": "timestamp",
+          "nullable": true,
+          "default": null,
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        },
+        {
+          "name": "created_at",
+          "position": 5,
+          "type": "timestamp without time zone",
+          "typeName": "timestamp",
+          "nullable": false,
+          "default": "now()",
+          "autoIncrement": false,
+          "enumValues": null,
+          "comment": null,
+          "isPrimary": false,
+          "isUnique": false,
+          "foreignKeys": []
+        }
+      ],
+      "indexes": [
+        {
+          "name": "users_email_key",
+          "unique": true,
+          "primary": false,
+          "columns": [
+            "email"
+          ],
+          "definition": "CREATE UNIQUE INDEX users_email_key ON public.users USING btree (email)"
+        },
+        {
+          "name": "users_pkey",
+          "unique": true,
+          "primary": true,
+          "columns": [
+            "id"
+          ],
+          "definition": "CREATE UNIQUE INDEX users_pkey ON public.users USING btree (id)"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "public.role_user.role_user_role_id_fkey",
+      "name": "role_user_role_id_fkey",
+      "from": {
+        "table": "public.role_user",
+        "columns": [
+          "role_id"
+        ]
+      },
+      "to": {
+        "table": "public.roles",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (role_id) REFERENCES roles(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.role_user.role_user_user_id_fkey",
+      "name": "role_user_user_id_fkey",
+      "from": {
+        "table": "public.role_user",
+        "columns": [
+          "user_id"
+        ]
+      },
+      "to": {
+        "table": "public.users",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.categories.categories_parent_id_fkey",
+      "name": "categories_parent_id_fkey",
+      "from": {
+        "table": "public.categories",
+        "columns": [
+          "parent_id"
+        ]
+      },
+      "to": {
+        "table": "public.categories",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "optional": true,
+      "selfReference": true,
+      "definition": "FOREIGN KEY (parent_id) REFERENCES categories(id) ON DELETE SET NULL"
+    },
+    {
+      "id": "public.posts.posts_user_id_fkey",
+      "name": "posts_user_id_fkey",
+      "from": {
+        "table": "public.posts",
+        "columns": [
+          "user_id"
+        ]
+      },
+      "to": {
+        "table": "public.users",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.posts.posts_category_id_fkey",
+      "name": "posts_category_id_fkey",
+      "from": {
+        "table": "public.posts",
+        "columns": [
+          "category_id"
+        ]
+      },
+      "to": {
+        "table": "public.categories",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "optional": true,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL"
+    },
+    {
+      "id": "public.comments.comments_post_id_fkey",
+      "name": "comments_post_id_fkey",
+      "from": {
+        "table": "public.comments",
+        "columns": [
+          "post_id"
+        ]
+      },
+      "to": {
+        "table": "public.posts",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.comments.comments_user_id_fkey",
+      "name": "comments_user_id_fkey",
+      "from": {
+        "table": "public.comments",
+        "columns": [
+          "user_id"
+        ]
+      },
+      "to": {
+        "table": "public.users",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.post_tag.post_tag_post_id_fkey",
+      "name": "post_tag_post_id_fkey",
+      "from": {
+        "table": "public.post_tag",
+        "columns": [
+          "post_id"
+        ]
+      },
+      "to": {
+        "table": "public.posts",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE"
+    },
+    {
+      "id": "public.post_tag.post_tag_tag_id_fkey",
+      "name": "post_tag_tag_id_fkey",
+      "from": {
+        "table": "public.post_tag",
+        "columns": [
+          "tag_id"
+        ]
+      },
+      "to": {
+        "table": "public.tags",
+        "columns": [
+          "id"
+        ]
+      },
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "optional": false,
+      "selfReference": false,
+      "definition": "FOREIGN KEY (tag_id) REFERENCES tags(id) ON DELETE CASCADE"
+    }
+  ],
+  "stats": {
+    "tableCount": 9,
+    "columnCount": 30,
+    "relationCount": 9
+  }
+}
